@@ -4,15 +4,18 @@ import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.classDefByOrNull
+import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.all.misc.resources.addResourcesPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.extension.kimiSettingsExtensionPatch
-import app.morphe.patches.shared.misc.hostedcomponents.declareHostedActivity
 import app.morphe.patches.shared.misc.smali.addMethod
 import app.morphe.patches.shared.misc.smali.callSuper
+import app.morphe.util.adoptChild
 import com.android.tools.smali.dexlib2.AccessFlags
+import org.w3c.dom.Element
 
+private const val SETTINGS_ACTIVITY_NAME = "app.hxreborn.extension.kimi.settings.PatchesSettingsActivity"
 private const val SETTINGS_ACTIVITY_CLASS = "Lapp/hxreborn/extension/kimi/settings/PatchesSettingsActivity;"
 private const val MAIN_ACTIVITY_CLASS = "Lcom/moonshot/kimichat/MainActivity;"
 
@@ -33,7 +36,14 @@ val kimiPatchesSettingsPatch: Patch = patch(
     dependsOn(kimiSettingsExtensionPatch, addResourcesPatch)
 
     execute {
-        declareHostedActivity(SETTINGS_ACTIVITY_CLASS, exported = true)
+        document("AndroidManifest.xml").use { doc ->
+            val application = doc.getElementsByTagName("application").item(0) as Element
+            application.adoptChild("activity") {
+                setAttribute("android:name", SETTINGS_ACTIVITY_NAME)
+                setAttribute("android:exported", "true")
+                setAttribute("android:theme", "@android:style/Theme.DeviceDefault")
+            }
+        }
 
         val mainOnCreate = MainActivityOnCreateFingerprint.methodOrNull
         if (mainOnCreate != null) {

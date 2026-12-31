@@ -176,10 +176,6 @@ public final class PatchSettings {
         preferences = context.getSharedPreferences(PREFERENCES_NAME, Context.MODE_PRIVATE);
         Context application = context.getApplicationContext();
         applicationContext = (application != null) ? application : context;
-        if (AppliedPatches.isApplied(AppliedPatches.MESSAGE_DETAILS)
-                || AppliedPatches.isApplied(AppliedPatches.SAVE_CHAT_AS_MARKDOWN)) {
-            ForegroundActivity.register(applicationContext);
-        }
     }
 
     public static Context applicationContext() {
