@@ -137,6 +137,7 @@ val kimiHideMessageCenterBellPatch: Patch = patch(
                 invoke-static {}, $PATCH_SETTINGS_CLASS->hideMessageCenterBell()Z
                 move-result v$scratchReg
                 if-eqz v$scratchReg, :show_bell
+                move-object/from16 v0, p0
                 const/4 v$boolReg, 0x1
                 goto :skip_bell
                 :show_bell
