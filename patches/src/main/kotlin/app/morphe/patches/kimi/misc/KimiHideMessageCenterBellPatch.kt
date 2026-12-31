@@ -24,13 +24,14 @@ private object MessageCenterGetReadStatesFingerprint : Fingerprint(
 )
 
 private object SidebarBellButtonFingerprint : Fingerprint(
-    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC, AccessFlags.FINAL),
     returnType = "V",
     parameters = listOf("L", "I"),
     filters = listOf(
         methodCall(
             definingClass = "Lcom/moonshot/kimichat/abconfig/a;",
             name = "a",
+            parameters = emptyList(),
             returnType = "Z",
         ),
     ),
