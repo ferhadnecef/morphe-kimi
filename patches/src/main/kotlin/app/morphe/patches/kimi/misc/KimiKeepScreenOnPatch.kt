@@ -5,11 +5,14 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.mutableClassDefByOrNull
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patches.kimi.misc.settings.kimiPatchesSettingsPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.addAppliedPatchMetadata
 import app.morphe.patches.shared.misc.smali.addMethod
+import app.morphe.util.findInstructionIndicesReversedOrThrow
 import com.android.tools.smali.dexlib2.AccessFlags
+import com.android.tools.smali.dexlib2.Opcode
 
 private const val KEEP_SCREEN_ON_CLASS = "Lapp/hxreborn/extension/kimi/misc/KeepScreenOn;"
 private const val APPLIED_PATCHES_CLASS = "Lapp/hxreborn/extension/kimi/settings/AppliedPatches;"
@@ -36,10 +39,12 @@ val kimiKeepScreenOnPatch: Patch = patch(
 
         val mainOnResume = MainActivityOnResumeKeepScreenOnFingerprint.methodOrNull
         if (mainOnResume != null) {
-            mainOnResume.addInstructions(
-                0,
-                "invoke-static { p0 }, $KEEP_SCREEN_ON_CLASS->apply(Landroid/app/Activity;)V",
-            )
+            mainOnResume.findInstructionIndicesReversedOrThrow(Opcode.RETURN_VOID).forEach { index ->
+                mainOnResume.addInstructionsAtControlFlowLabel(
+                    index,
+                    "invoke-static { p0 }, $KEEP_SCREEN_ON_CLASS->apply(Landroid/app/Activity;)V",
+                )
+            }
         } else {
             val mainClass = mutableClassDefByOrNull(MAIN_ACTIVITY_CLASS)
             if (mainClass != null) {
