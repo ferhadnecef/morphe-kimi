@@ -2,7 +2,7 @@
 
 Патчи Morphe для **Kimi (`com.moonshot.kimichat`)** (версия `3.2.5`).
 
-## Доступные патчи (v1.0.1)
+## Доступные патчи (v1.0.2)
 
 - **GmsCore support (MicroG)** — вход через Google-аккаунт с помощью MicroG / Morphe MicroG (с подменой подписи и поддержкой Credential Manager).
 - **Remove Pairip protection** — отключает проверку лицензии Google Play Pairip, чтобы пропатченный `.apkm` запускался без сбоев.
