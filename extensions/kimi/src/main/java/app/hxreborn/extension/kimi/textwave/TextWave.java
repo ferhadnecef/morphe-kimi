@@ -105,10 +105,20 @@ public final class TextWave {
             return;
         }
         restorePaint();
+        long drawnAt = nodeDrawnAtMs;
+        long period = nodePeriodMs;
         if (!inNode) {
-            return;
+            if (!PatchSettings.textWave()) {
+                return;
+            }
+            long now = SystemClock.uptimeMillis();
+            if (!conditionsAllow(now)) {
+                return;
+            }
+            drawnAt = now;
+            period = WaveSpeed.saved().periodMs();
         }
-        Shader wave = waveShader().forPaint(paint, nodeDrawnAtMs, nodePeriodMs);
+        Shader wave = waveShader().forPaint(paint, drawnAt, period);
         if (wave != null) {
             paint.setShader(wave);
             wavedPaint = paint;

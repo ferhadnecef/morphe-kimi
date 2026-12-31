@@ -378,7 +378,7 @@ public final class PatchSettings {
     }
 
     public static boolean textWave() {
-        return AppliedPatches.isApplied(AppliedPatches.ANIMATED_REPLY_TEXT_WAVE) && isEnabled(TEXT_WAVE);
+        return isEnabled(TEXT_WAVE);
     }
 
     public static boolean liftEditAndRegenerateLimits() {

@@ -64,7 +64,9 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
     private final ConfirmationTouchGuard touchGuard = new ConfirmationTouchGuard();
 
     public static void registerShortcut(Activity activity) {
-        if (activity == null || android.os.Build.VERSION.SDK_INT < 25) return;
+        if (activity == null) return;
+        PatchSettings.initialize(activity);
+        if (android.os.Build.VERSION.SDK_INT < 25) return;
         try {
             android.content.pm.ShortcutManager sm = activity.getSystemService(android.content.pm.ShortcutManager.class);
             if (sm == null) return;
