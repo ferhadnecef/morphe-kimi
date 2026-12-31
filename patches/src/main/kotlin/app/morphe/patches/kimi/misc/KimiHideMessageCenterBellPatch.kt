@@ -2,13 +2,11 @@ package app.morphe.patches.kimi.misc
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.string
-import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.kimi.misc.settings.kimiPatchesSettingsPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.addAppliedPatchMetadata
@@ -84,7 +82,6 @@ val kimiHideMessageCenterBellPatch: Patch = patch(
                         :keep
                         nop
                     """.trimIndent(),
-                    ExternalLabel("keep", method.getInstruction(0)),
                 )
             }
     }
