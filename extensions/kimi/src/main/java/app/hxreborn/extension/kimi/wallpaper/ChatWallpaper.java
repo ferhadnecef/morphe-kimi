@@ -58,6 +58,11 @@ public final class ChatWallpaper {
 
     private static volatile int cachedVisibility = -1;
 
+    private static volatile boolean chatRouteActive = true;
+
+    private static volatile java.lang.ref.WeakReference<WallpaperLayer> activeLayer =
+            new java.lang.ref.WeakReference<>(null);
+
     private ChatWallpaper() {
     }
 
@@ -101,9 +106,27 @@ public final class ChatWallpaper {
             return;
         }
         WallpaperFit fit = WallpaperFit.fromIndex(PatchSettings.integer(PatchSettings.CHAT_WALLPAPER_FIT, 0));
-        content.addView(new WallpaperLayer(activity, picture, fit),
+        WallpaperLayer layer = new WallpaperLayer(activity, picture, fit);
+        activeLayer = new java.lang.ref.WeakReference<>(layer);
+        content.addView(layer,
                 new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         active = true;
+    }
+
+    public static void onDestinationChanged(Object destination) {
+        String text = (destination != null) ? destination.toString() : "";
+        boolean visible = text.contains("MainRoute");
+        if (chatRouteActive != visible) {
+            chatRouteActive = visible;
+            WallpaperLayer layer = activeLayer.get();
+            if (layer != null) {
+                layer.postInvalidate();
+            }
+        }
+    }
+
+    static boolean isChatRouteActive() {
+        return chatRouteActive;
     }
 
     static View layer(Activity activity) {

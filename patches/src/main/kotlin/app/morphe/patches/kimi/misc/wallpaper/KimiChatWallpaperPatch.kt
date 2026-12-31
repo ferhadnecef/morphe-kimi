@@ -5,6 +5,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.mutableClassDefByOrNull
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.string
 import app.morphe.patches.kimi.misc.settings.kimiPatchesSettingsPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.addAppliedPatchMetadata
@@ -24,6 +25,19 @@ private object MainActivityOnResumeFingerprint : Fingerprint(
     name = "onResume",
     returnType = "V",
     parameters = emptyList(),
+)
+
+private object NavControllerGetGraphFingerprint : Fingerprint(
+    filters = listOf(
+        string("You must call setGraph() before calling getGraph()"),
+    ),
+)
+
+private object NavDestinationLookupFingerprint : Fingerprint(
+    parameters = listOf("I", "L", "L", "Z"),
+    filters = listOf(
+        string("destination"),
+    ),
 )
 
 @Suppress("unused")
@@ -60,6 +74,29 @@ val kimiChatWallpaperPatch: Patch = patch(
                         invoke-static { p0 }, $CHAT_WALLPAPER_CLASS->install(Landroid/app/Activity;)V
                         return-void
                     """,
+                )
+            }
+        }
+
+        val navMatch = NavControllerGetGraphFingerprint.matchOrNull()
+        val destLookup = NavDestinationLookupFingerprint.matchOrNull()
+        if (navMatch != null && destLookup != null) {
+            val navClass = navMatch.classDef
+            val destType = destLookup.method.returnType
+            val currentDest = navClass.methods.firstOrNull {
+                it.parameterTypes.isEmpty() && it.returnType == destType
+            }
+            val dispatch = navClass.methods.firstOrNull {
+                it.parameterTypes.isEmpty() && it.returnType == "Z"
+            }
+            if (currentDest != null && dispatch != null) {
+                dispatch.addInstructions(
+                    0,
+                    """
+                        invoke-virtual { p0 }, ${navClass.type}->${currentDest.name}()$destType
+                        move-result-object v0
+                        invoke-static { v0 }, $CHAT_WALLPAPER_CLASS->onDestinationChanged(Ljava/lang/Object;)V
+                    """.trimIndent(),
                 )
             }
         }

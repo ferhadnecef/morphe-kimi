@@ -67,6 +67,9 @@ final class WallpaperLayer extends View {
 
     @Override
     protected void onDraw(Canvas canvas) {
+        if (!ChatWallpaper.isChatRouteActive()) {
+            return;
+        }
         this.paint.setAlpha(Math.round(255f * (ChatWallpaper.visibility() / 100f) * 0.45f));
         this.fit.draw(canvas, this.picture, getWidth(), getHeight(), this.paint);
     }
