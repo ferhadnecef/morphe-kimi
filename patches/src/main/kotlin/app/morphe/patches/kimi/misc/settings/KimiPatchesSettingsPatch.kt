@@ -77,7 +77,7 @@ val kimiPatchesSettingsPatch: Patch = patch(
             application.adoptChild("activity") {
                 setAttribute("android:name", SETTINGS_ACTIVITY_NAME)
                 setAttribute("android:exported", "true")
-                setAttribute("android:theme", "@android:style/Theme.DeviceDefault")
+                setAttribute("android:theme", "@android:style/Theme.DeviceDefault.NoActionBar")
             }
         }
 
