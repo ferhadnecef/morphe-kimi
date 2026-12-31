@@ -1,9 +1,11 @@
 # Kimi Morphe Patches
 
-Патчи Morphe для **Kimi (`com.moonshot.kimichat`)** (версия `3.2.5`).
+Патчи Morphe для **Kimi (`com.moonshot.kimichat`)** (версии `3.2.5`, `3.2.6`).
 
-## Доступные патчи (v1.0.2)
+## Доступные патчи (v1.1.0)
 
+- **Morphe settings** — отдельное меню настроек Morphe (открывается через ярлык при долгом нажатии на иконку Kimi), не дублирует настройки Kimi.
+- **Animated reply text wave** — переливающийся эффект текста сообщений в чате с выбором скорости (Медленно / Обычная / Быстро) в меню Morphe.
 - **GmsCore support (MicroG)** — вход через Google-аккаунт с помощью MicroG / Morphe MicroG (с подменой подписи и поддержкой Credential Manager).
 - **Remove Pairip protection** — отключает проверку лицензии Google Play Pairip, чтобы пропатченный `.apkm` запускался без сбоев.
 - **Disable telemetry and analytics** — отключает сбор аналитики и краш-репортов Firebase / Google Analytics / Crashlytics / Sessions.

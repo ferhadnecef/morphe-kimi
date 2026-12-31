@@ -1,0 +1,20 @@
+package app.morphe.patches.shared.misc.extension
+
+import app.morphe.patcher.patch.patch
+
+internal val kimiSettingsExtensionPatch = patch {
+    dependsOn(
+        sharedPatchesMenuExtensionPatch,
+        sharedHostedComponentsExtensionPatch,
+        sharedNightModeExtensionPatch,
+        sharedDocumentPickerExtensionPatch,
+        sharedDimensionsExtensionPatch,
+        sharedActivityCallbacksAdapterExtensionPatch,
+    )
+    extendWithLicensed("extensions/hxreborn/kimi-settings.mpe")
+}
+
+internal val kimiTextWaveExtensionPatch = patch {
+    dependsOn(kimiSettingsExtensionPatch)
+    extendWithLicensed("extensions/hxreborn/kimi-textwave.mpe")
+}

@@ -11,7 +11,10 @@ internal object AppCompatibilities {
         packageName = "com.moonshot.kimichat",
         apkFileType = ApkFileType.APKS,
         appIconColor = 0x1E293B,
-        targets = listOf(AppTarget(version = "3.2.5", versionCode = 397, minSdk = 24)),
+        targets = listOf(
+            AppTarget(version = "3.2.6", minSdk = 24),
+            AppTarget(version = "3.2.5", versionCode = 397, minSdk = 24),
+        ),
     )
 
     val KIMI_ANY_VERSION = Compatibility(

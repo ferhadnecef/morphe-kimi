@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hx_deepseek_copy_markdown">Копировать как Markdown</string>
+    <string name="hx_deepseek_copy_plain_text">Копировать без разметки</string>
+    <string name="hx_deepseek_copied_plain_text">Скопировано без разметки</string>
+    <string name="hx_deepseek_message_details">Подробности</string>
+    <string name="hx_deepseek_copy_reasoning">Копировать размышления</string>
+    <string name="hx_deepseek_save_chat">Сохранить чат</string>
+    <string name="hx_deepseek_save_chat_html">Сохранить чат в HTML</string>
+    <string name="hx_deepseek_prompt_templates">Шаблоны промптов</string>
+    <string name="hx_deepseek_edit_templates">Изменить</string>
+    <string name="hx_deepseek_template_copied">Шаблон скопирован</string>
+</resources>
