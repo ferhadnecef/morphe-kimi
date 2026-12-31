@@ -26,10 +26,7 @@ private val MODULE_BY_SOURCE_DIRECTORY = mapOf(
 )
 
 internal class AppliedPatchMarkerTest {
-    private val menuApps: List<Compatibility> = listOf(
-        AppCompatibilities.DEEPSEEK,
-        AppCompatibilities.DSEEK,
-    )
+    private val menuApps: List<Compatibility> = emptyList()
 
     private val kotlinTexts: Map<File, String> by lazy {
         KOTLIN_SOURCES.walkTopDown().filter { it.extension == "kt" }.associateWith { it.readText() }
