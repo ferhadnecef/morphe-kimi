@@ -15,6 +15,8 @@ import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.addAppliedPatchMetadata
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
@@ -122,12 +124,16 @@ val kimiHideMessageCenterBellPatch: Patch = patch(
                     it.definingClass == "Lz2/r;" && it.name == "q"
                 } == true
         } ?: throw PatchException("Could not find end of sidebar bottom bar Row")
+        val scratchReg = (insns.getOrNull(bellStartIndex + 1) as? OneRegisterInstruction)?.registerA ?: 0
+        val boolReg = (insns[skipTargetIndex] as? FiveRegisterInstruction)?.registerD
+            ?: throw PatchException("Unexpected instruction at end of sidebar bottom bar Row")
         bottomBar.addInstructions(
             bellStartIndex,
             """
                 invoke-static {}, $PATCH_SETTINGS_CLASS->hideMessageCenterBell()Z
-                move-result v0
-                if-eqz v0, :show_bell
+                move-result v$scratchReg
+                if-eqz v$scratchReg, :show_bell
+                const/4 v$boolReg, 0x1
                 goto :skip_bell
                 :show_bell
                 nop
