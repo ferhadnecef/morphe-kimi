@@ -57,7 +57,7 @@ private object KimiSimpleTextDrawFingerprint : Fingerprint(
     parameters = listOf("L"),
     filters = listOf(
         string(
-            "Internal Error: ParagraphLayoutCache could not provide TextLayoutResult during the draw phase",
+            "Internal Error: ParagraphLayoutCache could not provide a Paragraph during the draw phase",
             StringComparisonType.STARTS_WITH,
         ),
     ),
