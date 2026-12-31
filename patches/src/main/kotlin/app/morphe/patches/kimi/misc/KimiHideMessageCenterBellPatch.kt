@@ -124,7 +124,11 @@ val kimiHideMessageCenterBellPatch: Patch = patch(
                     it.definingClass == "Lz2/r;" && it.name == "q"
                 } == true
         } ?: throw PatchException("Could not find end of sidebar bottom bar Row")
-        val scratchReg = (insns.getOrNull(bellStartIndex + 1) as? OneRegisterInstruction)?.registerA ?: 0
+        val scratchReg = (insns.getOrNull(bellStartIndex + 1) as? OneRegisterInstruction)?.registerA
+            ?.takeIf { it < 16 }
+            ?: (insns.getOrNull(bellStartIndex + 2) as? OneRegisterInstruction)?.registerA
+                ?.takeIf { it < 16 }
+            ?: throw PatchException("No low scratch register available in sidebar bottom bar")
         val boolReg = (insns[skipTargetIndex] as? FiveRegisterInstruction)?.registerD
             ?: throw PatchException("Unexpected instruction at end of sidebar bottom bar Row")
         bottomBar.addInstructions(
