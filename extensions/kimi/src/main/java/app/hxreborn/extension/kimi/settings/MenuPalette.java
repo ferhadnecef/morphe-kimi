@@ -86,7 +86,9 @@ final class MenuPalette {
 
     static MenuPalette read(Context context) {
         boolean dark = HostTheme.isDark(context);
-        return new MenuPalette(dark, themedContext(context, dark).getColor(accentColorId()));
+        int id = accentColorId();
+        int accent = (id != 0) ? themedContext(context, dark).getColor(id) : (dark ? 0xFF38BDF8 : 0xFF0284C7);
+        return new MenuPalette(dark, accent);
     }
 
     private static int accentColorId() {

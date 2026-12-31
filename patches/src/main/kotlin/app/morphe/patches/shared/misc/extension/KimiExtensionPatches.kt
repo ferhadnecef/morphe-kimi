@@ -5,6 +5,7 @@ import app.morphe.patcher.patch.patch
 internal val kimiSettingsExtensionPatch = patch {
     dependsOn(
         sharedPatchesMenuExtensionPatch,
+        sharedPatchesAboutExtensionPatch,
         sharedHostedComponentsExtensionPatch,
         sharedNightModeExtensionPatch,
         sharedDocumentPickerExtensionPatch,

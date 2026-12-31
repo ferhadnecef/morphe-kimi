@@ -12,6 +12,7 @@ import app.morphe.patches.all.misc.resources.localesDeepSeek
 import app.morphe.patches.all.misc.resources.setAddResourceLocale
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.extension.kimiSettingsExtensionPatch
+import app.morphe.patches.shared.misc.patchesmenu.addAboutRow
 import app.morphe.patches.shared.misc.smali.addMethod
 import app.morphe.util.ResourceGroup
 import app.morphe.util.adoptChild
@@ -66,6 +67,7 @@ val kimiPatchesSettingsPatch: Patch = patch(
     dependsOn(kimiSettingsExtensionPatch, kimiPatchesResourcesPatch)
 
     execute {
+        addAboutRow(*AppCompatibilities.KIMI_APPS)
         document("AndroidManifest.xml").use { doc ->
             val application = doc.getElementsByTagName("application").item(0) as Element
             application.adoptChild("activity") {
