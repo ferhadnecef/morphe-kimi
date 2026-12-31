@@ -374,7 +374,7 @@ public final class PatchSettings {
     }
 
     public static boolean chatWallpaper() {
-        return AppliedPatches.isApplied(AppliedPatches.CHAT_WALLPAPER) && isEnabled(CHAT_WALLPAPER);
+        return isEnabled(CHAT_WALLPAPER);
     }
 
     public static boolean textWave() {

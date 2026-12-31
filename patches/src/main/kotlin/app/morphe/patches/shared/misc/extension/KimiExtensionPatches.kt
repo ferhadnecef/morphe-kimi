@@ -19,3 +19,8 @@ internal val kimiTextWaveExtensionPatch = patch {
     dependsOn(kimiSettingsExtensionPatch)
     extendWithLicensed("extensions/hxreborn/kimi-textwave.mpe")
 }
+
+internal val kimiWallpaperExtensionPatch = patch {
+    dependsOn(kimiSettingsExtensionPatch, sharedPatchesSavedDataExtensionPatch)
+    extendWithLicensed("extensions/hxreborn/kimi-wallpaper.mpe")
+}
