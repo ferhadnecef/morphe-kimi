@@ -45,9 +45,6 @@ private object SidebarBottomBarFingerprint : Fingerprint(
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC, AccessFlags.FINAL),
     returnType = "V",
     parameters = listOf("L", "L", "L", "I"),
-    filters = listOf(
-        string("FEEDBACK_ACTION_DOWN"),
-    ),
 )
 
 @Suppress("unused")
@@ -99,18 +96,24 @@ val kimiHideMessageCenterBellPatch: Patch = patch(
             )
         }
 
-        val bottomBar = SidebarBottomBarFingerprint.methodOrNull
-            ?: throw PatchException("Could not find sidebar bottom bar composable")
         val boolNames = boolMethods.map { it.name }.toSet()
+        val bottomBar = SidebarBottomBarFingerprint.matchAllOrNull().orEmpty()
+            .map { it.method }
+            .firstOrNull { candidate ->
+                candidate.instructions.any { insn ->
+                    insn.opcode == Opcode.INVOKE_STATIC &&
+                        ((insn as? ReferenceInstruction)?.reference as? MethodReference)?.let {
+                            it.definingClass == dataCenterClass.type && it.name in boolNames
+                        } == true
+                }
+            }
+            ?: throw PatchException("Could not find sidebar bottom bar composable")
         val insns = bottomBar.instructions
         val bellStartIndex = insns.indexOfFirst { insn ->
             insn.opcode == Opcode.INVOKE_STATIC &&
                 ((insn as? ReferenceInstruction)?.reference as? MethodReference)?.let {
                     it.definingClass == dataCenterClass.type && it.name in boolNames
                 } == true
-        }
-        if (bellStartIndex < 0) {
-            throw PatchException("Could not find message center bell block in sidebar bottom bar")
         }
         val skipTargetIndex = (bellStartIndex until insns.size).lastOrNull { idx ->
             val insn = insns[idx]
