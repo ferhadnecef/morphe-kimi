@@ -3,6 +3,7 @@ package app.morphe.patches.kimi.misc.wallpaper
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.Patch
+import app.morphe.patcher.patch.classDefByOrNull
 import app.morphe.patcher.patch.mutableClassDefByOrNull
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.string
@@ -107,9 +108,23 @@ val kimiChatWallpaperPatch: Patch = patch(
             }
         }
 
-        SidebarDrawerFingerprint.methodOrNull?.addInstructions(
-            0,
-            "invoke-static { p1 }, $CHAT_WALLPAPER_CLASS->onDrawerProgress(F)V",
-        )
+        val drawerMethod = SidebarDrawerFingerprint.methodOrNull
+        if (drawerMethod != null) {
+            val drawerStateType = drawerMethod.parameterTypes[3].toString()
+            val isOpenMethod = classDefByOrNull(drawerStateType)?.methods?.firstOrNull {
+                it.parameterTypes.isEmpty() && it.returnType == "Z"
+            }
+            if (isOpenMethod != null) {
+                drawerMethod.addInstructions(
+                    0,
+                    """
+                        move-object/from16 v0, p3
+                        invoke-interface { v0 }, $drawerStateType->${isOpenMethod.name}()Z
+                        move-result v0
+                        invoke-static { v0 }, $CHAT_WALLPAPER_CLASS->onDrawerOpenChanged(Z)V
+                    """.trimIndent(),
+                )
+            }
+        }
     }
 }

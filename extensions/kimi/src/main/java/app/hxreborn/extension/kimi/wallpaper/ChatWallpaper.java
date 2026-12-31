@@ -127,8 +127,7 @@ public final class ChatWallpaper {
         }
     }
 
-    public static void onDrawerProgress(float progress) {
-        boolean open = progress > 0.02f;
+    public static void onDrawerOpenChanged(boolean open) {
         if (drawerOpen != open) {
             drawerOpen = open;
             WallpaperLayer layer = activeLayer.get();
