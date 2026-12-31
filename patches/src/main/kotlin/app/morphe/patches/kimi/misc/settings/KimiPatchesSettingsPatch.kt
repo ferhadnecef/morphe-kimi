@@ -10,7 +10,6 @@ import app.morphe.patches.all.misc.resources.addResourcesPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.extension.kimiSettingsExtensionPatch
 import app.morphe.patches.shared.misc.smali.addMethod
-import app.morphe.patches.shared.misc.smali.callSuper
 import app.morphe.util.adoptChild
 import com.android.tools.smali.dexlib2.AccessFlags
 import org.w3c.dom.Element
@@ -62,7 +61,7 @@ val kimiPatchesSettingsPatch: Patch = patch(
                     AccessFlags.PROTECTED.value,
                     2,
                     """
-                        ${callSuper(superClass, "onCreate", listOf("Landroid/os/Bundle;"), "V", "p0, p1")}
+                        invoke-super { p0, p1 }, $superClass->onCreate(Landroid/os/Bundle;)V
                         invoke-static { p0 }, $SETTINGS_ACTIVITY_CLASS->registerShortcut(Landroid/app/Activity;)V
                         return-void
                     """,

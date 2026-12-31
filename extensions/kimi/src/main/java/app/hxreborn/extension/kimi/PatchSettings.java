@@ -28,7 +28,6 @@ import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.SharedPreferences;
 
-import app.hxreborn.extension.kimi.host.ForegroundActivity;
 import app.hxreborn.extension.kimi.settings.AppliedPatches;
 
 @SuppressWarnings("unused")

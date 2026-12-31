@@ -62,7 +62,9 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ steps.version.outputs.version }}
-          name: DeepSeek Morphe Patches v${{ steps.version.outputs.version }}
+          name: Kimi Morphe Patches v${{ steps.version.outputs.version }}
+          prerelease: true
+          body: "⚠️ Тестовая (предрелизная) версия. Предназначена для проверки новых патчей Kimi."
           generate_release_notes: true
           files: |
             patches/build/libs/*.mpp
