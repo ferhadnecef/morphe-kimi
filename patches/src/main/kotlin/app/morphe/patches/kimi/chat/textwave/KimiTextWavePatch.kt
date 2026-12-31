@@ -79,7 +79,7 @@ val kimiTextWavePatch: Patch = patch(
     dependsOn(kimiTextWaveExtensionPatch, kimiPatchesSettingsPatch)
 
     execute {
-        addAppliedPatchMetadata(APPLIED_PATCHES_CLASS, "animatedReplyTextWave", patch)
+        addAppliedPatchMetadata(APPLIED_PATCHES_CLASS, "animatedReplyTextWave", kimiTextWavePatch)
         forwardStub(PATCHES_SETTINGS_ACTIVITY_CLASS, "addWaveSpeedRow", WAVE_ROWS_CLASS)
 
         val canvas = KimiTextCanvasFingerprint.matchOrNull()?.classDef

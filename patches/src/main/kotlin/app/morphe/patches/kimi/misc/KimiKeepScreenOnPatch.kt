@@ -32,7 +32,7 @@ val kimiKeepScreenOnPatch: Patch = patch(
     dependsOn(kimiPatchesSettingsPatch)
 
     execute {
-        addAppliedPatchMetadata(APPLIED_PATCHES_CLASS, "keepScreenOn", patch)
+        addAppliedPatchMetadata(APPLIED_PATCHES_CLASS, "keepScreenOn", kimiKeepScreenOnPatch)
 
         val mainOnResume = MainActivityOnResumeKeepScreenOnFingerprint.methodOrNull
         if (mainOnResume != null) {
