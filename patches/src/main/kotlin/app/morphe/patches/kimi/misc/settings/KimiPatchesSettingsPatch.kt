@@ -45,13 +45,12 @@ private val kimiPatchesResourcesPatch = patch {
                 "hx_deepseek_ic_speed.xml",
                 "hx_deepseek_ic_update.xml",
                 "hx_deepseek_ic_apps.xml",
-                "hx_deepseek_ic_warning.xml",
-                "hx_deepseek_ic_reset.xml",
-                "hx_deepseek_ic_info.xml",
+                "hx_deepseek_ic_shield.xml",
                 "hx_deepseek_ic_palette.xml",
                 "hx_deepseek_ic_dark_mode.xml",
                 "hx_deepseek_ic_wallpaper.xml",
                 "hx_deepseek_ic_opacity.xml",
+                "hx_deepseek_ic_waves.xml",
             ),
         )
     }
