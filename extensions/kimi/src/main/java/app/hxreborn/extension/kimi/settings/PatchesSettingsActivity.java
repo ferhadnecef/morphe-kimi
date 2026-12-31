@@ -86,6 +86,12 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
     private Configuration builtConfiguration;
 
     @Override
+    protected void attachBaseContext(Context newBase) {
+        super.attachBaseContext(newBase);
+        PatchSettings.initialize(newBase);
+    }
+
+    @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         this.builtConfiguration = new Configuration(getResources().getConfiguration());
