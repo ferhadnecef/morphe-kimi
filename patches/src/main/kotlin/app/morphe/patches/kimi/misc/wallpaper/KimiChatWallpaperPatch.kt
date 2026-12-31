@@ -36,7 +36,7 @@ val kimiChatWallpaperPatch: Patch = patch(
     dependsOn(kimiWallpaperExtensionPatch, kimiPatchesSettingsPatch)
 
     execute {
-        addAppliedPatchMetadata(APPLIED_PATCHES_CLASS, "chatWallpaper", this)
+        addAppliedPatchMetadata(APPLIED_PATCHES_CLASS, "chatWallpaper", patch)
         forwardStub(PATCHES_SETTINGS_ACTIVITY_CLASS, "addChatWallpaperRows", WALLPAPER_ROWS_CLASS)
 
         val mainOnResume = MainActivityOnResumeFingerprint.methodOrNull

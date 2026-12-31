@@ -46,7 +46,7 @@ val kimiHideMessageCenterBellPatch: Patch = patch(
     dependsOn(kimiPatchesSettingsPatch)
 
     execute {
-        addAppliedPatchMetadata(APPLIED_PATCHES_CLASS, "hideMessageCenterBell", this)
+        addAppliedPatchMetadata(APPLIED_PATCHES_CLASS, "hideMessageCenterBell", patch)
 
         val bellMethod = SidebarBellButtonFingerprint.methodOrNull
             ?: throw PatchException("Could not find sidebar message center bell composable")
