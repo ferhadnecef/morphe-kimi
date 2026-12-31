@@ -60,6 +60,8 @@ public final class ChatWallpaper {
 
     private static volatile boolean chatRouteActive = true;
 
+    private static volatile boolean drawerOpen = false;
+
     private static volatile java.lang.ref.WeakReference<WallpaperLayer> activeLayer =
             new java.lang.ref.WeakReference<>(null);
 
@@ -125,8 +127,19 @@ public final class ChatWallpaper {
         }
     }
 
+    public static void onDrawerProgress(float progress) {
+        boolean open = progress > 0.02f;
+        if (drawerOpen != open) {
+            drawerOpen = open;
+            WallpaperLayer layer = activeLayer.get();
+            if (layer != null) {
+                layer.postInvalidate();
+            }
+        }
+    }
+
     static boolean isChatRouteActive() {
-        return chatRouteActive;
+        return chatRouteActive && !drawerOpen;
     }
 
     static View layer(Activity activity) {

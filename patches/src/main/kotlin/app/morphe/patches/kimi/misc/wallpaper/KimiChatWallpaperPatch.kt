@@ -40,6 +40,12 @@ private object NavDestinationLookupFingerprint : Fingerprint(
     ),
 )
 
+private object SidebarDrawerFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = listOf("L", "F", "L", "L", "L", "L", "I"),
+)
+
 @Suppress("unused")
 val kimiChatWallpaperPatch: Patch = patch(
     name = "Chat wallpaper",
@@ -100,5 +106,10 @@ val kimiChatWallpaperPatch: Patch = patch(
                 )
             }
         }
+
+        SidebarDrawerFingerprint.methodOrNull?.addInstructions(
+            0,
+            "invoke-static { p1 }, $CHAT_WALLPAPER_CLASS->onDrawerProgress(F)V",
+        )
     }
 }
