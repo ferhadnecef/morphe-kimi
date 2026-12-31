@@ -254,9 +254,10 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
         if (AppliedPatches.isApplied(AppliedPatches.SPIN_HOME_WHALE)) {
             addWhaleRows(home, this, this::refreshContent);
         }
-        addSwitches(cards, SwitchSetting.SWIPE_TO_OPEN_SETTINGS, SwitchSetting.SWIPE_UP_FOR_NEW_CHAT);
+        addSwitches(cards, SwitchSetting.SWIPE_TO_OPEN_SETTINGS, SwitchSetting.SWIPE_UP_FOR_NEW_CHAT,
+                SwitchSetting.HIDE_MESSAGE_CENTER_BELL);
         LinearLayout appearance = cards.card(SettingSection.APPEARANCE);
-        addSwitches(cards, SwitchSetting.AMOLED_THEME);
+        addSwitches(cards, SwitchSetting.AMOLED_THEME, SwitchSetting.KEEP_SCREEN_ON);
         if (AppliedPatches.isApplied(AppliedPatches.GLASS_THEME)) {
             addGlassThemeRows(appearance, this, this::refreshContent);
         }

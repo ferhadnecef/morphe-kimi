@@ -1,4 +1,5 @@
 app/hxreborn/extension/kimi/PatchSettings
+app/hxreborn/extension/kimi/misc/KeepScreenOn
 app/hxreborn/extension/kimi/settings/AppliedPatches
 app/hxreborn/extension/kimi/settings/ChoiceListAdapter
 app/hxreborn/extension/kimi/settings/ChoiceOption

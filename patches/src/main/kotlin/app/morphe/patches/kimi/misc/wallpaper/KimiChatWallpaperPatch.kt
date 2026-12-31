@@ -7,6 +7,7 @@ import app.morphe.patcher.patch.mutableClassDefByOrNull
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.kimi.misc.settings.kimiPatchesSettingsPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.shared.misc.addAppliedPatchMetadata
 import app.morphe.patches.shared.misc.extension.kimiWallpaperExtensionPatch
 import app.morphe.patches.shared.misc.smali.addMethod
 import app.morphe.patches.shared.misc.smali.forwardStub
@@ -15,6 +16,7 @@ import com.android.tools.smali.dexlib2.AccessFlags
 private const val CHAT_WALLPAPER_CLASS = "Lapp/hxreborn/extension/kimi/wallpaper/ChatWallpaper;"
 private const val WALLPAPER_ROWS_CLASS = "Lapp/hxreborn/extension/kimi/wallpaper/WallpaperRows;"
 private const val PATCHES_SETTINGS_ACTIVITY_CLASS = "Lapp/hxreborn/extension/kimi/settings/PatchesSettingsActivity;"
+private const val APPLIED_PATCHES_CLASS = "Lapp/hxreborn/extension/kimi/settings/AppliedPatches;"
 private const val MAIN_ACTIVITY_CLASS = "Lcom/moonshot/kimichat/MainActivity;"
 
 private object MainActivityOnResumeFingerprint : Fingerprint(
@@ -34,6 +36,7 @@ val kimiChatWallpaperPatch: Patch = patch(
     dependsOn(kimiWallpaperExtensionPatch, kimiPatchesSettingsPatch)
 
     execute {
+        addAppliedPatchMetadata(APPLIED_PATCHES_CLASS, "chatWallpaper", this)
         forwardStub(PATCHES_SETTINGS_ACTIVITY_CLASS, "addChatWallpaperRows", WALLPAPER_ROWS_CLASS)
 
         val mainOnResume = MainActivityOnResumeFingerprint.methodOrNull

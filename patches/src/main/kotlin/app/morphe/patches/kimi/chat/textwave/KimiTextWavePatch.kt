@@ -14,6 +14,7 @@ import app.morphe.patcher.string
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patches.kimi.misc.settings.kimiPatchesSettingsPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.shared.misc.addAppliedPatchMetadata
 import app.morphe.patches.shared.misc.extension.kimiTextWaveExtensionPatch
 import app.morphe.patches.shared.misc.smali.addMethod
 import app.morphe.patches.shared.misc.smali.descriptor
@@ -26,6 +27,7 @@ import com.android.tools.smali.dexlib2.Opcode
 private const val TEXT_WAVE_CLASS = "Lapp/hxreborn/extension/kimi/textwave/TextWave;"
 private const val WAVE_ROWS_CLASS = "Lapp/hxreborn/extension/kimi/textwave/WaveRows;"
 private const val PATCHES_SETTINGS_ACTIVITY_CLASS = "Lapp/hxreborn/extension/kimi/settings/PatchesSettingsActivity;"
+private const val APPLIED_PATCHES_CLASS = "Lapp/hxreborn/extension/kimi/settings/AppliedPatches;"
 private const val PAINT = "Landroid/graphics/Paint;"
 private const val RUNNABLE = "Ljava/lang/Runnable;"
 private val TEXT_DRAW_NAMES = setOf("drawText", "drawTextRun", "drawGlyphs")
@@ -77,6 +79,7 @@ val kimiTextWavePatch: Patch = patch(
     dependsOn(kimiTextWaveExtensionPatch, kimiPatchesSettingsPatch)
 
     execute {
+        addAppliedPatchMetadata(APPLIED_PATCHES_CLASS, "animatedReplyTextWave", this)
         forwardStub(PATCHES_SETTINGS_ACTIVITY_CLASS, "addWaveSpeedRow", WAVE_ROWS_CLASS)
 
         val canvas = KimiTextCanvasFingerprint.matchOrNull()?.classDef

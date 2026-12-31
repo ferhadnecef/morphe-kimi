@@ -45,6 +45,10 @@ public final class PatchSettings {
 
     public static final String KEEP_CHATS_OUT_OF_TRAINING = "keep_chats_out_of_training";
 
+    public static final String HIDE_MESSAGE_CENTER_BELL = "hide_message_center_bell";
+
+    public static final String KEEP_SCREEN_ON = "keep_screen_on";
+
     public static final String REMOVE_MODEL_SWITCH_SUGGESTIONS = "remove_model_switch_suggestions";
 
     public static final String THINKING_CODE_COPY = "thinking_code_copy";
@@ -388,6 +392,14 @@ public final class PatchSettings {
 
     public static boolean localApi() {
         return AppliedPatches.isApplied(AppliedPatches.LOCAL_API) && isEnabled(LOCAL_API, false);
+    }
+
+    public static boolean hideMessageCenterBell() {
+        return isEnabled(HIDE_MESSAGE_CENTER_BELL);
+    }
+
+    public static boolean keepScreenOn() {
+        return isEnabled(KEEP_SCREEN_ON);
     }
 
 }
