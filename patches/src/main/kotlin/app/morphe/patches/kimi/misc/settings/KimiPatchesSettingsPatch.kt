@@ -3,7 +3,7 @@ package app.morphe.patches.kimi.misc.settings
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.Patch
-import app.morphe.patcher.patch.classDefByOrNull
+import app.morphe.patcher.patch.mutableClassDefByOrNull
 import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.all.misc.resources.addResourcesPatch
@@ -51,7 +51,7 @@ val kimiPatchesSettingsPatch: Patch = patch(
                 "invoke-static { p0 }, $SETTINGS_ACTIVITY_CLASS->registerShortcut(Landroid/app/Activity;)V",
             )
         } else {
-            val mainClass = classDefByOrNull(MAIN_ACTIVITY_CLASS)
+            val mainClass = mutableClassDefByOrNull(MAIN_ACTIVITY_CLASS)
             if (mainClass != null) {
                 val superClass = mainClass.superclass
                 mainClass.addMethod(

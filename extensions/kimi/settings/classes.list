@@ -25,6 +25,3 @@ app/hxreborn/extension/kimi/settings/StandardGreetingOverride
 app/hxreborn/extension/kimi/settings/StatusStrip
 app/hxreborn/extension/kimi/settings/SettingSection
 app/hxreborn/extension/kimi/settings/SwitchSetting
-app/hxreborn/extension/kimi/host/ForegroundActivity
-app/hxreborn/extension/kimi/host/ForegroundCallbacks
-app/hxreborn/extension/kimi/host/AccountLabel
