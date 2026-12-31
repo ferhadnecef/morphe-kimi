@@ -15,8 +15,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  *
- * See the included NOTICE file for GPLv3 Section 7 terms that apply to
- * this code.
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 package app.hxreborn.extension.kimi.wallpaper;
 
@@ -25,7 +24,6 @@ import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.view.View;
-import android.view.ViewTreeObserver;
 
 final class WallpaperLayer extends View {
 
@@ -34,15 +32,6 @@ final class WallpaperLayer extends View {
     private final WallpaperFit fit;
 
     private final Paint paint = new Paint(Paint.FILTER_BITMAP_FLAG);
-
-    private final ViewTreeObserver.OnPreDrawListener baseColorWatcher = () -> {
-        if (ChatWallpaper.baseColor() != this.drawnBaseColor) {
-            invalidate();
-        }
-        return true;
-    };
-
-    private int drawnBaseColor;
 
     WallpaperLayer(Context context, Bitmap picture, WallpaperFit fit) {
         super(context);
@@ -54,18 +43,6 @@ final class WallpaperLayer extends View {
     }
 
     @Override
-    protected void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        getViewTreeObserver().addOnPreDrawListener(this.baseColorWatcher);
-    }
-
-    @Override
-    protected void onDetachedFromWindow() {
-        getViewTreeObserver().removeOnPreDrawListener(this.baseColorWatcher);
-        super.onDetachedFromWindow();
-    }
-
-    @Override
     protected void onDraw(Canvas canvas) {
         if (!ChatWallpaper.isChatRouteActive()) {
             return;
@@ -73,5 +50,4 @@ final class WallpaperLayer extends View {
         this.paint.setAlpha(Math.round(255f * (ChatWallpaper.visibility() / 100f) * 0.45f));
         this.fit.draw(canvas, this.picture, getWidth(), getHeight(), this.paint);
     }
-
 }
