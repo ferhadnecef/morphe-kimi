@@ -51,6 +51,18 @@ private object KimiAnnotatedTextDrawFingerprint : Fingerprint(
     ),
 )
 
+private object KimiSimpleTextDrawFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = listOf("L"),
+    filters = listOf(
+        string(
+            "Internal Error: ParagraphLayoutCache could not provide TextLayoutResult during the draw phase",
+            StringComparisonType.STARTS_WITH,
+        ),
+    ),
+)
+
 private object KimiInvalidateDrawFingerprint : Fingerprint(
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC, AccessFlags.FINAL),
     returnType = "V",
@@ -98,8 +110,8 @@ val kimiTextWavePatch: Patch = patch(
             method.addInstructions(0, "invoke-static { $paint }, $TEXT_WAVE_CLASS->beginText($PAINT)V")
         }
 
-        val match = KimiAnnotatedTextDrawFingerprint.matchOrNull()
-        if (match != null) {
+        listOf(KimiAnnotatedTextDrawFingerprint, KimiSimpleTextDrawFingerprint).forEach { fp ->
+            val match = fp.matchOrNull() ?: return@forEach
             val draw = match.method
             val node = match.classDef
             val drawParameters = draw.parameterTypes.map(CharSequence::toString)
